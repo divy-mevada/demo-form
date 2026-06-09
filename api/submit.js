@@ -5,8 +5,12 @@ export default async function handler(req, res) {
   }
 
   // Retrieve your automation webhook URL from Vercel Environment Variables
-  // Defaults to a placeholder so the build won't crash
-  const webhookUrl = process.env.WEBHOOK_URL || 'https://YOUR_WEBHOOK_URL';
+  const webhookUrl = process.env.VITE_WEBHOOK_URL;
+
+  if (!webhookUrl) {
+    console.error('Webhook URL is not configured in environment variables.');
+    return res.status(500).json({ error: 'Webhook URL not configured' });
+  }
 
   try {
     // Forward the JSON payload to the webhook (Make/n8n/Zapier)
